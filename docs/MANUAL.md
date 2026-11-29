@@ -13,7 +13,7 @@ Guía corta para ver qué se hizo, levantarlo en tu PC y recorrerlo para la expo
 
 | Fase | Qué agrega | Dónde mirar |
 |---|---|---|
-| Migración | Repo propio con el historial del curso; 5 pruebas heredadas en rojo corregidas. | `docs/estado.md` |
+| Migración | Repo propio con el historial del curso; 5 pruebas heredadas en rojo corregidas. | Historial de commits |
 | 1 · Seguridad | Login con usuarios reales, JWT de 15 min + renovación en cookie, permisos por rol, helmet, CORS, límites de peticiones. | `docs/SEGURIDAD.md`, `src/config/permisos.js` |
 | 2 · Clientes y vehículos | `/api/clientes`, `/api/vehiculos` con baja lógica e historial. | `docs/API-CLIENTES-VEHICULOS.md` |
 | 3 · Taller | `/api/ordenes` (tablero de 5 etapas), repuestos con stock en transacción, pagos y seguimiento por placa. | `docs/API-TALLER.md` |
@@ -37,9 +37,6 @@ nosotros: contactos en la fase 2 (`/api/clientes`) y los otros tres en la fase 4
 Todos siguen el mismo camino: **ruta → validador → controlador → servicio → repositorio → MySQL**.
 La regla de negocio vive solo en el **servicio**; el SQL solo en el **repositorio**, siempre con `?`.
 Los estados (vigente → aceptada, pendiente → enviado…) usan una máquina compartida: `src/utils/estados.js`.
-
-**Guion por integrante** (archivo y línea exacta, qué decir, demos y preguntas probables):
-`docs/exposicion/GUION-SABADO.md`.
 
 ### Cifras
 

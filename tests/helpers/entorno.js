@@ -5,4 +5,3 @@ process.env.CORS_ORIGINS = 'http://localhost:3000';
 process.env.BCRYPT_COSTO = '4'; // rápido en pruebas; en la API real es 12
 process.env.LIMITE_PETICIONES = '100000';
 process.env.LIMITE_LOGIN = process.env.LIMITE_LOGIN || '1000';
-process.env.LIMITE_RESERVA_PUBLICA = '100000';

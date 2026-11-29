@@ -156,5 +156,4 @@ async function eliminar(id) {
   if (!eliminada) throw new NotFoundError(`La reserva con id ${id} no existe`);
 }
 
-// verificarAgenda también la usa la reserva pública del portal (reservas-publicas.service.js)
-module.exports = { listar, obtenerPorId, crear, actualizar, eliminar, verificarAgenda };
+module.exports = { listar, obtenerPorId, crear, actualizar, eliminar };

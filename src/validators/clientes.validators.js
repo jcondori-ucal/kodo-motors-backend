@@ -38,4 +38,4 @@ const reglasFiltrosClientes = () => [
   query('incluir_inactivos').optional().isIn(['true', 'false']).withMessage('incluir_inactivos debe ser true o false'),
 ];
 
-module.exports = { reglasCliente, reglasFiltrosClientes, FORMATO_NOMBRE, FORMATO_CELULAR };
+module.exports = { reglasCliente, reglasFiltrosClientes };

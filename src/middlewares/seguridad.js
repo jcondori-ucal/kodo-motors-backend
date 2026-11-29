@@ -50,16 +50,4 @@ const limitadorSeguimiento = () =>
     handler: demasiadas('Demasiadas consultas de seguimiento. Intenta en 15 minutos'),
   });
 
-// Reserva pública del portal: pocas por IP; una familia agenda 1 o 2 citas, un bot cientos
-const limitadorReservaPublica = () =>
-  rateLimit({
-    windowMs: 15 * 60 * 1000,
-    limit: config.limiteReservaPublica(),
-    standardHeaders: 'draft-8',
-    legacyHeaders: false,
-    handler: demasiadas('Demasiadas reservas desde esta conexión. Intenta en 15 minutos o llama al taller'),
-  });
-
-module.exports = {
-  cabecerasSeguras, corsConLista, limitadorGeneral, limitadorLogin, limitadorSeguimiento, limitadorReservaPublica,
-};
+module.exports = { cabecerasSeguras, corsConLista, limitadorGeneral, limitadorLogin, limitadorSeguimiento };
