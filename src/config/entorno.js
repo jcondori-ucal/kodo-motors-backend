@@ -37,6 +37,7 @@ const config = {
   limiteGeneral: () => entero(process.env.LIMITE_PETICIONES, 300),
   limiteLogin: () => entero(process.env.LIMITE_LOGIN, 5),
   limiteSeguimiento: () => entero(process.env.LIMITE_SEGUIMIENTO, 30),
+  limiteReservaPublica: () => entero(process.env.LIMITE_RESERVA_PUBLICA, 10),
 };
 
 module.exports = { validarEntorno, config, LARGO_MINIMO_SECRETO };

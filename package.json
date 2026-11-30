@@ -24,7 +24,8 @@
     "test:postman:clientes-vehiculos": "npx newman run postman/kodo-clientes-vehiculos.postman_collection.json",
     "test:postman:taller": "npx newman run postman/kodo-taller.postman_collection.json",
     "test:postman:comercial": "npx newman run postman/kodo-comercial.postman_collection.json",
-    "test:bd": "node -e \"process.env.PRUEBAS_BD='1'; require('jest').run(['--runInBand', 'tests/bd'])\""
+    "test:bd": "node -e \"process.env.PRUEBAS_BD='1'; require('jest').run(['--runInBand', 'tests/bd'])\"",
+    "test:postman:publico": "npx newman run postman/kodo-portal-publico.postman_collection.json"
   },
   "keywords": [
     "kodo-motors",
