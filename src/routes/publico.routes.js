@@ -4,6 +4,7 @@
  *   GET  /api/publico/disponibilidad?sede_id=&fecha=   horas ya tomadas (sin datos de nadie)
  *   POST /api/publico/reservas                         agenda una cita con celular y placa
  *   GET  /api/publico/satisfaccion                     promedio de encuestas (sin comentarios ni datos)
+ *   POST /api/publico/reservas/consulta                citas vigentes de un auto (placa + celular del dueño)
  *
  * Reemplazan a GET /api/vehiculos y GET /api/reservas, que el portal usaba para buscar la placa y las horas
  * ocupadas: esos listados traen datos de todos los clientes y por eso piden sesión.
@@ -13,6 +14,9 @@ const controlador = require('../controllers/publico.controller');
 const { reglasReservaPublica, reglasDisponibilidad } = require('../validators/publico.validators');
 const { limitadorReservaPublica } = require('../middlewares/seguridad');
 const validar = require('../validators/validar');
+const { reglasConsultaCitas } = require('../validators/consulta-citas.validators');
+const { consultar: consultarCitas } = require('../controllers/citas-publicas.controller');
+const { limitadorSeguimiento } = require('../middlewares/seguridad');
 
 const enrutador = Router();
 
@@ -21,5 +25,7 @@ enrutador.get('/disponibilidad', reglasDisponibilidad(), validar, controlador.di
 enrutador.get('/satisfaccion', controlador.resumenSatisfaccion);
 // Límite bajo: evita que un bot llene la agenda o pruebe placas
 enrutador.post('/reservas', limitadorReservaPublica(), reglasReservaPublica(), validar, controlador.reservar);
+// Consulta de citas por placa + celular: límite propio (evita probar combinaciones); responde igual si no hay coincidencia
+enrutador.post('/reservas/consulta', limitadorSeguimiento(), reglasConsultaCitas(), validar, consultarCitas);
 
 module.exports = enrutador;
