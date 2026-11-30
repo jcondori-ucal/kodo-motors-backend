@@ -1,5 +1,6 @@
 // Configuración: pool de conexiones a MySQL. Las credenciales vienen solo del .env
 const mysql = require('mysql2/promise');
+const { zonaHorariaLocal } = require('../utils/fechas');
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST,
@@ -19,6 +20,13 @@ const pool = mysql.createPool({
     }
     return siguiente();
   },
+});
+
+// Cada conexión nueva usa la zona horaria de Node. Si no, NOW(), CURDATE() y CURRENT_TIMESTAMP salen en la hora
+// del servidor de la base (UTC en Docker), mysql2 los lee como hora local y las fechas quedan 5 h adelantadas.
+// La consulta se encola antes que cualquier otra en esa conexión, así que ninguna corre con la zona equivocada.
+pool.on('connection', (conexion) => {
+  conexion.query('SET time_zone = ?', [zonaHorariaLocal()]);
 });
 
 async function probarConexion() {
