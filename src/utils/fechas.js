@@ -21,4 +21,15 @@ function minutosDelDia(hora) {
   return horas * 60 + minutos;
 }
 
-module.exports = { hoyISO, sumarDias, diaDeLaSemana, minutosDelDia };
+/**
+ * Desfase del reloj de Node en el formato de MySQL (`SET time_zone = '-05:00'`).
+ * getTimezoneOffset() da minutos AL REVÉS (Lima = +300), por eso se invierte el signo.
+ */
+function zonaHorariaLocal(fecha = new Date()) {
+  const minutos = -fecha.getTimezoneOffset();
+  const signo = minutos < 0 ? '-' : '+';
+  const absoluto = Math.abs(minutos);
+  return `${signo}${String(Math.floor(absoluto / 60)).padStart(2, '0')}:${String(absoluto % 60).padStart(2, '0')}`;
+}
+
+module.exports = { hoyISO, sumarDias, diaDeLaSemana, minutosDelDia, zonaHorariaLocal };

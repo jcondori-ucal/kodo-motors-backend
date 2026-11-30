@@ -20,6 +20,7 @@ const rutasPromociones = require('./promociones.routes');
 const rutasCotizaciones = require('./cotizaciones.routes');
 const rutasPruebasManejo = require('./pruebas-manejo.routes');
 const rutasRecordatorios = require('./recordatorios.routes');
+const rutasPublico = require('./publico.routes');
 const { reglasPlaca } = require('../validators/ordenes.validators');
 const { seguimiento } = require('../controllers/ordenes.controller');
 const { limitadorSeguimiento } = require('../middlewares/seguridad');
@@ -40,6 +41,8 @@ const soloEnGet = (cadena) => (req, res, next) => {
 
 enrutador.get('/salud', revisarSalud);
 enrutador.use('/auth', rutasAuth);
+// Portal de clientes sin sesión: reservar y ver horas ocupadas (Plan v1, Fase 1). Nunca devuelve datos de otros clientes
+enrutador.use('/publico', rutasPublico);
 
 // Todos los listados aceptan ?pagina=&limite= (máximo 100). Va DESPUÉS de proteger(...) en cada montaje
 // para respetar el orden 401 → 403 → 400: sin token no se llega a validar la paginación.
@@ -49,7 +52,7 @@ enrutador.use('/usuarios', proteger('usuarios'), paginacion, rutasUsuarios);
 enrutador.use('/sedes', proteger('sedes'), paginacion, rutasSedes);
 enrutador.use('/servicios', proteger('servicios'), paginacion, rutasServicios);
 enrutador.use('/catalogo', proteger('catalogo'), paginacion, rutasCatalogo);
-enrutador.use('/reservas', rutasReservas);
+enrutador.use('/reservas', proteger('reservas'), paginacion, rutasReservas);
 enrutador.use('/repuestos', proteger('repuestos'), paginacion, rutasRepuestos);
 enrutador.use('/encuestas', proteger('encuestas'), paginacion, rutasEncuestas);
 enrutador.use('/clientes', proteger('clientes'), paginacion, rutasClientes);
